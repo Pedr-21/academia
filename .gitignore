@@ -1,2 +1,11 @@
 build/
-academia
+*.o
+*.out
+/academia
+
+*.swp
+*.swo
+*~
+
+core
+core.*
