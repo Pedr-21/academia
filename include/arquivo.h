@@ -4,7 +4,9 @@
 
 #include "aluno.h"
 
-int carregar(const char *arquivo, Aluno v[], int max);
-void gravar(const char *arquivo, const Aluno v[], int n);
+#define ARQUIVOS_ALUNOS "dados/alunos.txt"
+
+int carregar(const char *arquivo, Turma *t);
+void gravar(const char *arquivo, const Turma *t);
 
 #endif
