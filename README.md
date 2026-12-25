@@ -15,7 +15,7 @@
 - **Processo:** Carregamento e salvamento automático em arquivo texto
 
 ## Estrutura do Projeto
-'''text
+```text
 academia/
 |-- include/
 |   |-- aluno.h
@@ -31,6 +31,7 @@ academia/
 |__ Makefile
 
 ## Equipe
+|---|---|
 | Nome | GitHub |
 | Pedro Rian Dias Marinho | @Pedr-21 |
 | Lucas Abrantes | @guterresl-dev |
