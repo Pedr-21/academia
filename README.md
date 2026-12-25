@@ -29,10 +29,11 @@ academia/
 |-- dados/
 |   |-- alunos.txt
 |__ Makefile
+```
 
 ## Equipe
-|---|---|
 | Nome | GitHub |
+|---|---|
 | Pedro Rian Dias Marinho | @Pedr-21 |
 | Lucas Abrantes | @guterresl-dev |
 | Davi Passos Facundes | @Davipassada |
