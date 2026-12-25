@@ -1,31 +1,23 @@
 #include <stdio.h>
+#include "validacao.h"
 #include "aluno.h"
 #include "arquivo.h"
 
-static void listar(const Aluno v[], int n) {
-	if(n == 0) {
-		printf("Nenhum aluno cadastrado.\n");
-		return;
-	} 
-	for(int i = 0; i < n; i++) {
-		printf("%d) %s | %d anos\n", i + 1, v[i].nome, v[i].idade); 
-	}
-}
-
 int main(void) {
-	Aluno alunos[MAX_ALUNOS];
-	int n = carregar(ARQUIVO_ALUNOS, alunos, MAX_ALUNOS);
+	Turma t;
+	inicializar(&t);
+	carregar(ARQUIVO_ALUNOS, &t);
 	int opcao;
 
 	do {
 		printf("\n=== ACADEMIA ===\n");
 		printf("1 - Lista de alunos\n");
 		printf("0 - Sair\n");
-		opcao = ler_inteiro("Opcao: ");
+		opcao = ler_inteiro("Opcao: ", 0, 1);
 
 		switch (opcao) {
 			case 1:
-				listar(alunos, n);
+				listar(&t);
 				break;
 			case 0:
 				break;
@@ -34,10 +26,12 @@ int main(void) {
 		}
 	} while(opcao != 0);
 
-	if (!gravar(ARQUIVO_ALUNOS, alunos, n)) {
+	if (!gravar(ARQUIVO_ALUNOS, &t)) {
 		printf("Erro ao gravar os dados.\n");
+		liberar(&t);
 		return 1;
 	}
+	liberar(&t);
 	return 0;
 }
 
