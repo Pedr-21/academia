@@ -1,9 +1,12 @@
 #ifndef ARQUIVO_H
+
 #define ARQUIVO_H
 
 #include "aluno.h"
 
-int carregar(Turma *t, const char *nome);
-int salvar (const Turma *t, const char *nome);
+#define ARQUIVOS_ALUNOS "dados/alunos.txt"
+
+int carregar(const char *arquivo, Turma *t);
+void gravar(const char *arquivo, const Turma *t);
 
 #endif
