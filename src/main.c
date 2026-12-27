@@ -3,6 +3,16 @@
 #include "aluno.h"
 #include "arquivo.h"
 
+#define CIANO "\033[36m"
+#define VERDE "\033[32m"
+#define NORMAL "\033[0m"
+
+static void pausar(void) {
+	int c;
+	printf("\nPressione Enter para continuar...");
+	while ((c = getchar()) != '\n' && c != EOF);
+}
+
 int main(void) {
 	Turma t;
 	inicializar(&t);
@@ -11,24 +21,25 @@ int main(void) {
 	int matricula, i;
 	char plano[TAM_PLANO];
 	
-	printf("\n==========================\n");
+	printf(CIANO "\n==========================\n");
 	printf("   SISTEMA DA ACADEMIA\n");
 	printf("  Controle de alunos e planos\n");
-	printf("============================\n");
+	printf("============================\n" NORMAL);
 	printf("Alunos cadastrados: %d\n", t.n);
 	pausar();
 
 	do {
-		printf("\n============= MENU ==============\n");
-		printf(" CADASTRO\n");
+		printf(CIANO "\n============= MENU ==============\n" NORMAL);
+		printf(VERDE " CADASTRO\n" NORMAL);
 		printf("1 - Cadastrar\n");
 	        printf("2 - Alterar\n");
          	printf("3 - Excluir\n");
-		printf(" CONSULTAS\n");
+		printf(VERDE " CONSULTAS\n" NORMAL);
         	printf("4 - Listar\n");
 	        printf("5 - Buscar\n");
 	        printf("6 - Consultar plano\n");
-		printf("\n 0 - Sair\n");
+		printf("\n0 - Sair\n");
+		printf(CIANO "===================================\n" NORMAL);
           	opcao = ler_inteiro("Opcao: ", 0, 6);
 		
 		
