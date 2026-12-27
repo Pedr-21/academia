@@ -17,6 +17,8 @@
 ## Estrutura do Projeto
 ```text
 academia/
+|-- dados/
+|   |-- alunos.txt
 |-- include/
 |   |-- aluno.h
 |   |-- arquivo.h
@@ -26,8 +28,8 @@ academia/
 |   |-- arquivo.c
 |   |-- main.c
 |   |-- validacao.c
-|-- dados/
-|   |-- alunos.txt
+|--.gitignore
+|-- makefile
 |__ Makefile
 ```
 
