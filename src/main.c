@@ -5,6 +5,7 @@
 
 #define CIANO "\033[36m"
 #define VERDE "\033[32m"
+#define VERMELHO "\033[31m"
 #define NORMAL "\033[0m"
 
 static void pausar(void) {
@@ -42,54 +43,87 @@ int main(void) {
 		printf(CIANO "===================================\n" NORMAL);
           	opcao = ler_inteiro("Opcao: ", 0, 6);
 		
-		
-
-		
 		switch (opcao) {
-			case 1:
-				cadastrar(&t);
-				break;
+		case 1:
+			printf(CIANO "\n--- CADASTRAR ALUNO ---\n" NORMAL);
 			
-			case 2:
-				matricula = ler_inteiro("Matricula: ", 1, 999999);
-				alterar(&t, matricula);
-				break;
+			if (cadastrar(&t)) {
+				printf(VERDE "Aluno cadastrado com sucesso!\n" NORMAL);
+			} else {
+				printf(VERMELHO "Nao foi possivel cadastrar o aluno.\n" NORMAL);
+			}
 			
-			case 3:
-				matricula = ler_inteiro("Matricula: ", 1, 999999);
-				excluir(&t, matricula);
-				break;
+			break;
 
-			case 4: 
-				listar(&t);
-				break;
+		case 2:
+			printf(CIANO "\n--- ALTERAR ALUNO ---\n" NORMAL);
 
+			matricula = ler_inteiro("Matricula: ", 1, 999999);
 
-			case 5:
-				matricula = ler_inteiro("Matricula: ", 1, 999999);
-				i = buscar(&t, matricula);
-				if (i == -1) {
-					printf("Aluno nao encontrado.\n");
-				} else {
-					printf("%s | %s\n", t.v[i].nome, t.v[i].plano);
-				}
-				break;
+			if (alterar(&t, matricula)) {
+				printf(VERDE "Dados alterados com sucesso!\n" NORMAL);
+			} else {
+				printf(VERMELHO "Aluno nao encontrado.\n" NORMAL);
+			}
+			
+			break;
 
-			case 6:
-				ler_texto("Plano: ", plano, TAM_PLANO);
-				consultar_plano(&t, plano);
-				break;
+		case 3:
+			printf(CIANO "\n--- EXCLUIR ALUNO ---\n" NORMAL);
 
-			case 0:
-				break;
-			default:
-				printf("Opcao invalida.\n");
+			matricula = ler_inteiro("Matricula: ", 1, 999999);
+
+			if (excluir(&t, matricula)) {
+				printf(VERDE "Aluno excluido com sucesso!\n" NORMAL);
+			} else {
+				printf(VERMELHO "Aluno nao encontrado.\n" NORMAL);
+			}
+
+			break;
+
+		case 4:
+			printf(CIANO "\n--- LISTA DE ALUNOS ---\n" NORMAL);
+
+			listar(&t);
+
+			break;
+
+		case 5:
+			printf(CIANO "\n--- BUSCAR ALUNO ---\n" NORMAL);
+
+			matricula = ler_inteiro("Matricula: ", 1, 999999);
+
+			i = buscar(&t, matricula);
+
+			if (i == -1) {
+				printf(VERMELHO "Aluno nao encontrado.\n" NORMAL);
+			} else {
+				printf(VERDE "%s | %s\n" NORMAL, t.v[i].nome, t.v[i].plano);
+			}
+
+			break;
+
+		case 6:
+			printf(CIANO "\n--- CONSULTAR PLANO ---\n" NORMAL);
+
+			ler_texto("Plano: ", plano, TAM_PLANO);
+
+			consultar_plano(&t, plano);
+
+			break;
+
+		case 0:
+
+			break;
+
+		default:
+			printf(VERMELHO "Opcao invalida.\n" NORMAL);
 		}
-
+		
 		if (opcao != 0) {
 			pausar();
 		}
-
+	
 	} while(opcao != 0);
 
 	if (!gravar(ARQUIVO_ALUNOS, &t)) {
