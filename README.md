@@ -28,7 +28,7 @@ academia/
 |   |-- arquivo.c
 |   |-- main.c
 |   |-- validacao.c
-|--.gitignore
+|-- .gitignore
 |-- makefile
 |__ Makefile
 ```
