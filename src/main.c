@@ -51,12 +51,12 @@ int main(void) {
 				break;
 			
 			case 2:
-				matricula = ler_inteiro("Matricula: ", 1, 99999);
+				matricula = ler_inteiro("Matricula: ", 1, 999999);
 				alterar(&t, matricula);
 				break;
 			
 			case 3:
-				matricula = ler_inteiro("Matricula: ", 1, 99999);
+				matricula = ler_inteiro("Matricula: ", 1, 999999);
 				excluir(&t, matricula);
 				break;
 
@@ -66,7 +66,7 @@ int main(void) {
 
 
 			case 5:
-				matricula = ler_inteiro("Matricula: ", 1, 99999);
+				matricula = ler_inteiro("Matricula: ", 1, 999999);
 				i = buscar(&t, matricula);
 				if (i == -1) {
 					printf("Aluno nao encontrado.\n");
