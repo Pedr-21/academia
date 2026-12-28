@@ -55,7 +55,7 @@ int main(void) {
 		printf("7 - Resumo financeiro\n");
 		printf(AMARELO "\n0 - Salvar e sair\n" NORMAL);
 		printf(CIANO "===================================\n" NORMAL);
-          	opcao = ler_inteiro("Opcao: ", 0, 6);
+          	opcao = ler_inteiro("Opcao: ", 0, 7);
 		
 		switch (opcao) {
 		case 1:
