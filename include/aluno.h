@@ -29,6 +29,7 @@ int alterar(Turma *t, int matricula);
 int excluir(Turma *t, int matricula);
 double total_plano(const Turma *t, const char *plano);
 void consultar_plano(const Turma *t, const char *plano);
+void resumo_financeiro(const Turma *t);
 
 #endif
 
