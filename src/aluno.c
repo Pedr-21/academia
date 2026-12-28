@@ -73,7 +73,8 @@ int cadastrar(Turma *t){
 void listar(const Turma *t){
 	printf("%-6s %-30s %-5s %-12s %10s\n", "Matr.", "Nome", "Idade", "Plano", "Valor");
 	for(int i = 0; i < t -> n; i++){
-		printf("%-6d %-30s %-5d %-12s %10.2f\n", t -> v[i].matricula, t -> v[i].nome, t -> v[i].idade, t -> v[i].plano, t ->v[i].valor);
+		printf("%-6d %-30s %-5d %-12s %10.2f\n",
+				t -> v[i].matricula, t -> v[i].nome, t -> v[i].idade, t -> v[i].plano, t ->v[i].valor);
 	}
 }
 int alterar (Turma *t, int matricula){
@@ -119,7 +120,8 @@ void consultar_plano(const Turma *t, const char *plano){
 	int achou = 0;
 	for(int i = 0; i < t -> n; i++){
 		if(strcmp(t -> v[i].plano, plano) == 0){
-			printf("%-6d %-30s %-5d %-12s %10.2f\n", t ->v[i].matricula, t -> v[i].nome, t ->v[i].idade, t ->v[i].plano, t ->v[i].valor);
+			printf("%-6d %-30s %-5d %-12s %10.2f\n",
+					t ->v[i].matricula, t -> v[i].nome, t ->v[i].idade, t ->v[i].plano, t ->v[i].valor);
 			achou = 1;
 		}
 	}
@@ -127,5 +129,27 @@ void consultar_plano(const Turma *t, const char *plano){
 		printf("Nenhum aluno neste plano\n");
 	}
 	printf("Total: %.2f\n", total_plano(t, plano));
+}
+
+void resumo_financeiro(const Turma *t) {
+	const char *planos[] = {"mensal", "trimestral", "anual"};
+	double geral = 0;
+
+	printf("\n===== RESUMO FINANCEIRO =====\n");
+	printf("Total de alunos: %d\n\n", t->n);
+	printf("%-12s %6s %12s\n", "Plano", "Alunos", "Valor");
+
+	for (int p = 0; p < 3; p++) {
+		int qtd = 0;
+		for (int i = 0; i < t->n; i+) {
+			if (strcmp(t->[i].plano, planos[p] == 0) {
+					qtd++;
+			}
+			}
+			double total = total_plano(t, planos[p]); 
+			geral += total;
+			printf("%-12s %6d %12.2f\n", planos[p], qtd, total);
+		}
+		printf("\nTotal geral: R$ %.2f\n", geral);
 }
 

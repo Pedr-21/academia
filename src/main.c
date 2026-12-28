@@ -39,6 +39,7 @@ int main(void) {
         	printf("4 - Listar alunos\n");
 	        printf("5 - Buscar por matricula\n");
 	        printf("6 - Consultar plano\n");
+		printf("7 - Resumo financeiro\n");
 		printf(AMARELO "\n0 - Salvar e sair\n" NORMAL);
 		printf(CIANO "===================================\n" NORMAL);
           	opcao = ler_inteiro("Opcao: ", 0, 6);
@@ -122,6 +123,10 @@ int main(void) {
 
 			consultar_plano(&t, plano);
 
+			break;
+
+		case 7:
+			resumo_financeiro(&t);
 			break;
 
 		case 0:
