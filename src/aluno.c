@@ -150,6 +150,6 @@ void resumo_financeiro(const Turma *t) {
 		geral += total;
 		printf("%-12s %6d %12.2f\n", planos[p], qtd, total);
 	}
-	printf("\nTotal geral: R$ %.2f\n", geral:);
+	printf("\nTotal geral: R$ %.2f\n", geral);
 }
 
