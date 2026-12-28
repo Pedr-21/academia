@@ -142,7 +142,7 @@ void resumo_financeiro(const Turma *t) {
 	for (int p = 0; p < 3; p++) {
 		int qtd = 0;
 		for (int i = 0; i < t->n; i++) {
-			if (strcmp(t->[i].plano, planos[p]) == 0) {
+			if (strcmp(t->v[i].plano, planos[p]) == 0) {
 					qtd++;
 			}
 		}
@@ -150,6 +150,6 @@ void resumo_financeiro(const Turma *t) {
 		geral += total;
 		printf("%-12s %6d %12.2f\n", planos[p], qtd, total);
 	}
-	printf("\nTotal geral: R$ %.2f\n", geral);
+	printf("\nTotal geral: R$ %.2f\n", geral:);
 }
 
