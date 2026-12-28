@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <ctype.h>
 #include "validacao.h"
 #include "aluno.h"
 #include "arquivo.h"
@@ -13,6 +14,18 @@ static void pausar(void) {
 	int c;
 	printf(AMARELO "\nPressione Enter para continuar..." NORMAL);
 	while ((c = getchar()) != '\n' && c != EOF);
+}
+
+static void salvar_dados(const Turma *t){
+	if(!gravar(ARQUIVO_ALUNOS, t)){
+		printf(VERMELHO "Aviso: erro ao salvar os dados no arquivo.\n" NORMAL);
+	}
+}
+
+static int confirmar(const char *mensagem){
+	char resp[10];
+	ler_texto(mensagem, resp, sizeof(resp));
+	return (toupper((unsigned char)resp[0]) == 'S');
 }
 
 int main(void) {
@@ -78,7 +91,7 @@ int main(void) {
 			
 			}else{
 				printf("Aluno encontrado: %s\nPlano: %s\n", t.v[i].nome, t.v[i].plano);
-			if(confirmar("Tem certeza que deseja exlcuir esse aluno? (S/N): " )){
+			if(confirmar("Tem certeza que deseja excluir esse aluno? (S/N): " )){
 			if (excluir(&t, matricula)) {
 				salvar_dados(&t);
 				printf(VERDE "Aluno excluido com sucesso!\n" NORMAL);
