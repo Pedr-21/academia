@@ -46,17 +46,37 @@ int garantir_capacidade(Turma *t){
 	 return -1;
  }
 
+static int proxima_matricula(const Turma *t) {
+	int maior = 0;
+	for(int i = 0; i < t->n; i++) {
+		if (t->v[i].matricula > maior) {
+			maior = t->v[i].matricula;
+		}
+	}
+	return maior + 1;
+}
+
 int cadastrar(Turma *t){
 	if(!garantir_capacidade(t)){
 		return 0;
 	}
+
 	Aluno a;
-	a.matricula = ler_inteiro("matrícula: ", 1, 999999);
-	if(buscar(t, a.matricula)!= -1){
-		printf("Matrícula já cadastrada\n");
-		return 0;
-	}
+
+	int sugestao = proxima_matricula(t);
+	printf("Sugestao de matricula: %d\n", sugestao);
+	
+	do {
+		a.matricula = ler_inteiro("matrícula: ", 1, 999999);
+
+        	if (buscar(t, a.matricula)!= -1) {
+		printf("Matrícula já cadastrada! Sugestao de matricula: %d\n", sugestao);
+		}
+		
+	} while(buscar(t, a.matricula) != -1);
+
 	ler_texto("Nome: ", a.nome, TAM_NOME);
+
 	a.idade = ler_inteiro("Idade: ", 1, 150);
 	do{
 		ler_texto("Plano (mensal, trimestral ou anual): ", a.plano, TAM_PLANO);
