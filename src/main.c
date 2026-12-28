@@ -7,10 +7,11 @@
 #define VERDE "\033[32m"
 #define VERMELHO "\033[31m"
 #define NORMAL "\033[0m"
+#define AMARELO "\033[33m"
 
 static void pausar(void) {
 	int c;
-	printf("\nPressione Enter para continuar...");
+	printf(AMARELO "\nPressione Enter para continuar..." NORMAL);
 	while ((c = getchar()) != '\n' && c != EOF);
 }
 
@@ -22,24 +23,23 @@ int main(void) {
 	int matricula, i;
 	char plano[TAM_PLANO];
 	
-	printf(CIANO "\n==========================\n");
-	printf("   SISTEMA DA ACADEMIA\n");
+        printf(CIANO "\n================================\n");
+	printf("      SISTEMA DA ACADEMIA\n");
 	printf("  Controle de alunos e planos\n");
-	printf("============================\n" NORMAL);
-	printf("Alunos cadastrados: %d\n", t.n);
+	printf("================================\n" NORMAL);
 	pausar();
 
 	do {
-		printf(CIANO "\n============= MENU ==============\n" NORMAL);
+		printf(CIANO "\n============= MENU =============\n" NORMAL);
 		printf(VERDE " CADASTRO\n" NORMAL);
-		printf("1 - Cadastrar\n");
-	        printf("2 - Alterar\n");
-         	printf("3 - Excluir\n");
+		printf("1 - Cadastrar aluno\n");
+	        printf("2 - Alterar dados\n");
+         	printf("3 - Excluir aluno\n");
 		printf(VERDE " CONSULTAS\n" NORMAL);
-        	printf("4 - Listar\n");
-	        printf("5 - Buscar\n");
+        	printf("4 - Listar alunos\n");
+	        printf("5 - Buscar por matricula\n");
 	        printf("6 - Consultar plano\n");
-		printf("\n0 - Sair\n");
+		printf(AMARELO "\n0 - Salvar e sair\n" NORMAL);
 		printf(CIANO "===================================\n" NORMAL);
           	opcao = ler_inteiro("Opcao: ", 0, 6);
 		
@@ -98,7 +98,8 @@ int main(void) {
 			if (i == -1) {
 				printf(VERMELHO "Aluno nao encontrado.\n" NORMAL);
 			} else {
-				printf(VERDE "%s | %s\n" NORMAL, t.v[i].nome, t.v[i].plano);
+				printf(VERDE "Encontrado: %s | Plano: %s | Valor: R$ %.2f\n" NORMAL,
+						t.v[i].nome, t.v[i].plano, t.v[i].valor);
 			}
 
 			break;
@@ -127,13 +128,13 @@ int main(void) {
 	} while(opcao != 0);
 
 	if (!gravar(ARQUIVO_ALUNOS, &t)) {
-		printf("Erro ao gravar os dados.\n");
+		printf(VERMELHO "Erro ao gravar os dados.\n" NORMAL);
 		liberar(&t);
 		return 1;
 	}
 
 	liberar(&t);
-	printf("Dados salvos. Ate logo!\n");
+	printf(VERDE "Dados salvos. Ate logo!\n" NORMAL);
 	return 0;
 }
 
