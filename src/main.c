@@ -70,13 +70,24 @@ int main(void) {
 
 		case 3:
 			printf(CIANO "\n--- EXCLUIR ALUNO ---\n" NORMAL);
-
 			matricula = ler_inteiro("Matricula: ", 1, 999999);
-
-			if (excluir(&t, matricula)) {
-				printf(VERDE "Aluno excluido com sucesso!\n" NORMAL);
-			} else {
+			i=buscar(&t, matricula);
+			
+			if(i==-1){
 				printf(VERMELHO "Aluno nao encontrado.\n" NORMAL);
+			
+			}else{
+				printf("Aluno encontrado: %s\nPlano: %s\n", t.v[i].nome, t.v[i].plano);
+			if(confirmar("Tem certeza que deseja exlcuir esse aluno? (S/N): " )){
+			if (excluir(&t, matricula)) {
+				salvar_dados(&t);
+				printf(VERDE "Aluno excluido com sucesso!\n" NORMAL);
+			}else{
+				printf(VERMELHO "Erro ao excluir o aluno.\n" NORMAL);
+			}
+			} else {
+				printf(AMARELO "Exlusao cancelada.\n" NORMAL);
+			}
 			}
 
 			break;
