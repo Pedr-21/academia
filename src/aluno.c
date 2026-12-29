@@ -4,6 +4,13 @@
 #include "aluno.h"
 #include"validacao.h"
 
+#define CIANO    "\033[36m"
+#define VERDE    "\033[32m"
+#define VERMELHO "\033[31m"
+#define NORMAL   "\033[0m"
+#define AMARELO  "\033[33m"
+
+
 int inicializar(Turma *t){
 	t -> v = malloc(CAP_INICIAL * sizeof(Aluno));
 	if(t -> v == NULL){
@@ -182,22 +189,26 @@ void resumo_financeiro(const Turma *t) {
 	const char *planos[] = {"mensal", "trimestral", "anual"};
 	double geral = 0;
 
-	printf("\n===== RESUMO FINANCEIRO =====\n");
-	printf("Total de alunos: %d\n\n", t->n);
-	printf("%-12s %6s %12s\n", "Plano", "Alunos", "Valor");
+	printf(CIANO "\n===== RESUMO FINANCEIRO =====\n\n" NORMAL);
+
+	printf("Total de alunos: " VERDE "%d\n\n" NORMAL, t->n);
+	printf(AMARELO "%-12s %6s %12s\n" NORMAL, "Plano", "Alunos", "Valor");
 
 	for (int p = 0; p < 3; p++) {
 		int qtd = 0;
 		for (int i = 0; i < t->n; i++) {
 			if (strcmp(t->v[i].plano, planos[p]) == 0) {
-					qtd++;
+				qtd++;
 			}
 		}
-		double total = total_plano(t, planos[p]); 
+
+		double total = total_plano(t, planos[p]);
 		geral += total;
-		printf("%-12s %6d %12.2f\n", planos[p], qtd, total);
-	}
-	printf("\nTotal geral: R$ %.2f\n", geral);
+
+		printf("%-12s %6d " VERDE "%12.2f\n" NORMAL, planos[p], qtd, total);
+		}
+
+	printf("\n" VERDE "Total geral: R$ %.2f\n" NORMAL, geral);
 }
 
 void ordenar(Turma *t, int ordem) {
