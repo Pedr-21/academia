@@ -1,5 +1,7 @@
 1;Aladdin;19;mensal;110.00
 2;Bob Esponja;19;trimestral;290.00
 3;Cinderela;23;anual;950.00
-4;Lisa Simpson;8;mensal;110.00
+4;Lisa Simpson;12;mensal;110.00
 5;Naruto Uzumaki;17;trimestral;290.00
+6;Jason Duval;30;anual;1200.00
+7;Cinderela;23;anual;950.00

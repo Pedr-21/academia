@@ -67,7 +67,10 @@ int cadastrar(Turma *t){
 	printf("Sugestao de matricula: %d\n", sugestao);
 	
 	do {
-		a.matricula = ler_inteiro("matrícula: ", 1, 999999);
+		a.matricula = ler_inteiro("Matrícula (0 para cancelar): ", 0, 999999);
+		if(a.matricula ==0){
+			return 0;
+		}
 
         	if (buscar(t, a.matricula)!= -1) {
 		printf("Matrícula já cadastrada! Sugestao de matricula: %d\n", sugestao);
@@ -75,16 +78,28 @@ int cadastrar(Turma *t){
 		
 	} while(buscar(t, a.matricula) != -1);
 
-	ler_texto("Nome: ", a.nome, TAM_NOME);
+	ler_texto("Nome (0 para cancelar): ", a.nome, TAM_NOME);
+	if(strcmp(a.nome, "0") == 0){
+		return 0;
+	}
 
-	a.idade = ler_inteiro("Idade: ", 1, 150);
+	a.idade = ler_inteiro("Idade (So serao aceitos alunos entre 12 e 100 anos!): ", 12, 100);
+	if(a.idade == 0){
+		return 0;	
+	}
 	do{
-		ler_texto("Plano (mensal, trimestral ou anual): ", a.plano, TAM_PLANO);
+		ler_texto("Plano (mensal, trimestral ou anual | 0 para cancelar): ", a.plano, TAM_PLANO);
+		if (strcmp(a.plano, "0") == 0){
+			return 0;
+		}
 		if(!eh_plano_valido(a.plano)){
 			printf("Plano inválido\n");
 		}
 	}while(!eh_plano_valido(a.plano));
-	a.valor = ler_real("Valor: ", 0);
+	a.valor = ler_real("Valor (-1 para cancelar): ", -1);
+	if(a.valor <0){
+		return 0;
+	}
 	t -> v[t -> n] = a;
 	t -> n++;
 	return 1;
@@ -102,15 +117,27 @@ int alterar (Turma *t, int matricula){
 	if(i == -1){
 	return 0;
 	}
-	ler_texto("Novo nome: ", t -> v[i].nome, TAM_NOME);
-	t -> v[i].idade = ler_inteiro("Nova idade: ", 1 , 150);
+
+	Aluno temp = t->v[i];	
+	ler_texto("Novo nome (0 para cancelar): ", temp.nome, TAM_NOME);
+	if(strcmp(temp.nome, "0") == 0){
+		return 0;
+	}
+
         do{
-		ler_texto("Novo plano: ", t -> v[i].plano, TAM_PLANO);
-		if(!eh_plano_valido(t -> v[i].plano)){
+		ler_texto("Novo plano (0 para cancelar): ", temp.plano, TAM_PLANO);
+		if(strcmp(temp.plano, "0") == 0){
+			return 0;
+		}
+		if(!eh_plano_valido(temp.plano)){
 		printf("Plano inválido\n");
 		}
-        }while(!eh_plano_valido(t -> v[i].plano));
-        t -> v[i].valor = ler_real("Novo valor: ", 0);
+        }while(!eh_plano_valido(temp.plano));
+        temp.valor = ler_real("Novo valor (-1 para cancelar): ", -1);
+	if(temp.valor<0){
+		return 0;
+	}
+	t->v[i] = temp;
 	return 1;
 }
 
