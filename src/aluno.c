@@ -119,34 +119,139 @@ void listar(const Turma *t){
 				t -> v[i].matricula, t -> v[i].nome, t -> v[i].idade, t -> v[i].plano, t ->v[i].valor);
 	}
 }
-int alterar (Turma *t, int matricula){
+int alterar(Turma *t, int matricula){
 	int i = buscar(t, matricula);
 	if(i == -1){
+		return 0;
+	}
+
+	Aluno temp = t->v[i];
+	int opcao;
+	int alterou = 0;
+
+	do {
+		printf("\n--- DADOS ATUAIS ---\n");
+		printf("Matricula: %d\n", temp.matricula);
+		printf("1 - Nome:  %s\n", temp.nome);
+		printf("2 - Idade: %d\n", temp.idade);
+		printf("3 - Plano: %s\n", temp.plano);
+		printf("4 - Valor: %.2f\n", temp.valor);
+		printf("5 - Alterar todos os campos\n");
+		printf("0 - Finalizar / Voltar\n");
+
+		opcao = ler_inteiro("O que deseja alterar? ", 0, 5);
+
+		switch (opcao) {
+		case 1:
+			ler_texto("Novo nome (0 para cancelar): ", temp.nome, TAM_NOME);
+			if (strcmp(temp.nome, "0") == 0) {
+				strcpy(temp.nome, t->v[i].nome);
+				printf("Alteracao de nome cancelada.\n");
+			} else {
+				alterou = 1;
+			}
+			break;
+
+		case 2: {
+			int nova_idade = ler_inteiro("Nova idade (0 para cancelar): ", 0, 150);
+			if (nova_idade == 0) {
+				printf("Alteracao de idade cancelada.\n");
+			} else {
+				temp.idade = nova_idade;
+				alterou = 1;
+			}
+			break;
+		}
+
+		case 3: {
+			char novo_plano[TAM_PLANO];
+			do {
+				ler_texto("Novo plano (mensal, trimestral ou anual | 0 para cancelar): ", novo_plano, TAM_PLANO);
+				if (strcmp(novo_plano, "0") == 0) {
+					printf("Alteracao de plano cancelada.\n");
+					break;
+				}
+				if (!eh_plano_valido(novo_plano)) {
+					printf("Plano invalido\n");
+				}
+			} while (!eh_plano_valido(novo_plano));
+
+			if (strcmp(novo_plano, "0") != 0) {
+				strcpy(temp.plano, novo_plano);
+				alterou = 1;
+			}
+			break;
+		}
+
+		case 4: {
+			double novo_valor = ler_real("Novo valor (-1 para cancelar): ", -1);
+			if (novo_valor < 0) {
+				printf("Alteracao de valor cancelada.\n");
+			} else {
+				temp.valor = novo_valor;
+				alterou = 1;
+			}
+			break;
+		}
+
+		case 5: {
+			Aluno backup = temp;
+
+			ler_texto("Novo nome (0 para cancelar): ", temp.nome, TAM_NOME);
+			if (strcmp(temp.nome, "0") == 0) {
+				temp = backup;
+				printf("Alteracao cancelada.\n");
+				break;
+			}
+
+			temp.idade = ler_inteiro("Nova idade: ", 0, 150);
+			if (temp.idade == 0) {
+				temp = backup;
+				printf("Alteracao cancelada.\n");
+				break;
+			}
+
+			do {
+				ler_texto("Novo plano (mensal, trimestral ou anual): ", temp.plano, TAM_PLANO);
+				if (strcmp(temp.plano, "0") == 0) {
+					break;
+				}
+				if (!eh_plano_valido(temp.plano)) {
+					printf("Plano invalido\n");
+				}
+			} while (!eh_plano_valido(temp.plano));
+
+			if (strcmp(temp.plano, "0") == 0) {
+				temp = backup;
+				printf("Alteracao cancelada.\n");
+				break;
+			}
+
+			temp.valor = ler_real("Novo valor: ", -1);
+			if (temp.valor < 0) {
+				temp = backup;
+				printf("Alteracao cancelada.\n");
+				break;
+			}
+
+			alterou = 1;
+			break;
+		}
+
+		case 0:
+			break;
+		}
+
+	} while (opcao != 0);
+
+	if (alterou) {
+		t->v[i] = temp;
+		return 1;
+	}
+
 	return 0;
 	}
-
-	Aluno temp = t->v[i];	
-	ler_texto("Novo nome (0 para cancelar): ", temp.nome, TAM_NOME);
-	if(strcmp(temp.nome, "0") == 0){
-		return 0;
-	}
-
-        do{
-		ler_texto("Novo plano (0 para cancelar): ", temp.plano, TAM_PLANO);
-		if(strcmp(temp.plano, "0") == 0){
-			return 0;
-		}
-		if(!eh_plano_valido(temp.plano)){
-		printf("Plano inválido\n");
-		}
-        }while(!eh_plano_valido(temp.plano));
-        temp.valor = ler_real("Novo valor (-1 para cancelar): ", -1);
-	if(temp.valor<0){
-		return 0;
-	}
-	t->v[i] = temp;
-	return 1;
-}
+	
 
 int excluir(Turma *t, int matricula){
 	int i = buscar(t, matricula);
