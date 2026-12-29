@@ -54,9 +54,10 @@ int main(void) {
 	        printf("5 - Buscar por matricula\n");
 	        printf("6 - Consultar plano\n");
 		printf("7 - Resumo financeiro\n");
+		printf("8 - Recomendar treino\n");
 		printf(AMARELO "\n0 - Salvar e sair\n" NORMAL);
 		printf(CIANO "===================================\n" NORMAL);
-          	opcao = ler_inteiro("Opcao: ", 0, 7);
+          	opcao = ler_inteiro("Opcao: ", 0, 8);
 		
 		switch (opcao) {
 		case 1:
@@ -145,6 +146,19 @@ int main(void) {
 
 		case 7:
 			resumo_financeiro(&t);
+			break;
+
+		case 8:
+			printf(CIANO "\n--- RECOMENDAR TREINO ---\n" NORMAL);
+
+			matricula = ler_inteiro("Matricula (0 para cancelar): ", 0, 999999);
+			if (matricula == 0) {
+				printf(AMARELO "Operacao cancelada.\n" NORMAL);
+				break;
+			}
+
+			recomendar_treino(&t, matricula);
+
 			break;
 
 		case 0:

@@ -35,10 +35,7 @@ int gravar(const char *arquivo, const Turma *t) {
 		return 0;
 	}
 	for (i = 0; i < t->n; i++) {
-		fprintf(f, "%d;%s;%d;%s;%.2f;%.1f;%.2f;%c\n", 
-				t->v[i].matricula, t->v[i].nome, t->v[i].idade, 
-				t->v[i].plano, t->v[i].valor, t->v[i].valor, t->v[i].peso,
-				t->v[i].altura, t->v[i].sexo);
+		fprintf(f, "%d;%s;%d;%s;%.2f;%.1f;%.2f;%c\n", t->v[i].matricula, t->v[i].nome, t->v[i].idade, t->v[i].plano, t->v[i].valor, t->v[i].peso, t->v[i].altura, t->v[i].sexo);
 	}
 
 	fclose(f);

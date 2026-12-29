@@ -63,6 +63,27 @@ static int proxima_matricula(const Turma *t) {
 	return maior + 1;
 }
 
+static int ler_fisico(Aluno *a) {
+    char s[4];
+
+    a->peso = ler_real("Peso em kg (0 para cancelar): ", 0);
+    if (a->peso == 0) return 0;
+
+    do {
+        a->altura = ler_real("Altura em metros, ex 1.75 (0 para cancelar): ", 0);
+        if (a->altura == 0) return 0;
+    } while (a->altura < 0.5 || a->altura > 2.5);
+
+    do {
+        ler_texto("Sexo (M/F, 0 para cancelar): ", s, 4);
+        if (strcmp(s, "0") == 0) return 0;
+    } while (strcmp(s, "M") != 0 && strcmp(s, "F") != 0);
+
+    a->sexo = s[0];
+    return 1;
+}
+
+
 int cadastrar(Turma *t){
 	if(!garantir_capacidade(t)){
 		return 0;
@@ -90,9 +111,13 @@ int cadastrar(Turma *t){
 		return 0;
 	}
 
-	a.idade = ler_inteiro("Idade (So serao aceitos alunos entre 12 e 100 anos!): ", 12, 100);
+	a.idade = ler_inteiro("Idade (So serao aceitos alunos entre 12 e 100 anos!): ", 0, 100);
 	if(a.idade == 0){
 		return 0;	
+	}
+	if (a.idade < 12) {
+		printf("Idade minima: 12 anos.\n");
+		return 0;
 	}
 	do{
 		ler_texto("Plano (mensal, trimestral ou anual | 0 para cancelar): ", a.plano, TAM_PLANO);
@@ -107,6 +132,7 @@ int cadastrar(Turma *t){
 	if(a.valor <0){
 		return 0;
 	}
+	if (!ler_fisico(&a)) return 0;
 	t -> v[t -> n] = a;
 	t -> n++;
 	return 1;
@@ -137,9 +163,10 @@ int alterar(Turma *t, int matricula){
 		printf("3 - Plano: %s\n", temp.plano);
 		printf("4 - Valor: %.2f\n", temp.valor);
 		printf("5 - Alterar todos os campos\n");
+		printf("6 - Peso, altura e sexo\n");
 		printf("0 - Finalizar / Voltar\n");
 
-		opcao = ler_inteiro("O que deseja alterar? ", 0, 5);
+		opcao = ler_inteiro("O que deseja alterar? ", 0, 6);
 
 		switch (opcao) {
 		case 1:
@@ -237,6 +264,15 @@ int alterar(Turma *t, int matricula){
 			alterou = 1;
 			break;
 		}
+
+		case 6: {
+    			Aluno copia = temp;
+    			if (ler_fisico(&copia)) {
+        		temp = copia;
+        		alterou = 1;
+   			 }
+    		break;
+}
 
 		case 0:
 			break;
@@ -336,4 +372,35 @@ void ordenar(Turma *t, int ordem) {
 			}
 		}
 	}
+}
+
+void recomendar_treino(const Turma *t, int matricula) {
+    int i = buscar(t, matricula);
+    if (i == -1) {
+        printf("Aluno nao encontrado.\n");
+        return;
+    }
+    Aluno a = t->v[i];
+    if (a.peso <= 0 || a.altura <= 0) {
+        printf("Cadastre peso e altura primeiro.\n");
+        return;
+    }
+    double imc = a.peso / (a.altura * a.altura);
+
+    printf("\n%s | %d anos | %c | %.1f kg | IMC %.1f\n", a.nome, a.idade, a.sexo, a.peso, imc);
+    if (imc < 18.5) {
+        printf("Sugestao: ganho de massa muscular\n");
+    }else if (imc < 25) {
+        printf("Sugestao: condicionamento e forca\n");
+    }else if (imc < 30) {
+        printf("Sugestao: emagrecimento (musculacao e aerobico)\n");
+    }else {
+        printf("Sugestao: emagrecimento com baixo impacto\n");
+    }
+    if(a.sexo == 'F') {
+        printf("Dica: forca ajuda na saude dos ossos\n");
+    }else {
+        printf("Dica: incluir alongamento e mobilidade\n");
+    }
+    printf("O instrutor deve avaliar antes de aplicar.\n");
 }
