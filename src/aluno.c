@@ -11,6 +11,7 @@
 #define AMARELO  "\033[33m"
 
 
+
 int inicializar(Turma *t){
 	t -> v = malloc(CAP_INICIAL * sizeof(Aluno));
 	if(t -> v == NULL){
@@ -85,6 +86,7 @@ static int ler_fisico(Aluno *a) {
 
 
 int cadastrar(Turma *t){
+
 	if(!garantir_capacidade(t)){
 		return 0;
 	}
@@ -106,19 +108,43 @@ int cadastrar(Turma *t){
 		
 	} while(buscar(t, a.matricula) != -1);
 
-	ler_texto("Nome (0 para cancelar): ", a.nome, TAM_NOME);
-	if(strcmp(a.nome, "0") == 0){
-		return 0;
-	}
+	int valido; 
+	do {
+		ler_texto("Nome (0 para cancelar): ", a.nome, TAM_NOME);
+		if(strcmp(a.nome, "0") == 0){
+			return 0;
+		}
 
-	a.idade = ler_inteiro("Idade (So serao aceitos alunos entre 12 e 100 anos!): ", 0, 100);
-	if(a.idade == 0){
-		return 0;	
-	}
-	if (a.idade < 12) {
-		printf("Idade minima: 12 anos.\n");
-		return 0;
-	}
+		valido = 1;
+		int tem_letra = 0;
+
+		for (int i = 0; a.nome[i] != '\0'; i++) {
+			char c = a.nome[i];
+			if((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+				tem_letra = 1;
+			} else if (c != ' ') {
+				valido = 0;
+				break;
+			}
+		}
+
+		if(!valido || !tem_letra) {
+			valido = 0;
+			printf(VERMELHO "Nome invalido! use apenas letras e espacos.\n" NORMAL);
+		}
+	} while (!valido);
+
+	do {
+		a.idade = ler_inteiro("Idade (So serao aceitos alunos entre 12 e 100 anos!): ", 0, 999999);
+		if(a.idade < 12 ){
+			printf(VERMELHO "Essa idade esta abaixo do permitido!\n" NORMAL);
+		} else if(a.idade > 100) {
+			printf(VERMELHO "Essa idade esta acima do permitido!\n" NORMAL);
+		}
+
+	} while (a.idade < 12 || a.idade > 100);
+
+
 	do{
 		ler_texto("Plano (mensal, trimestral ou anual | 0 para cancelar): ", a.plano, TAM_PLANO);
 		if (strcmp(a.plano, "0") == 0){
