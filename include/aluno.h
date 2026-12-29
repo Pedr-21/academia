@@ -11,6 +11,9 @@ typedef struct{
 	int idade;
 	char plano[TAM_PLANO];
 	double valor;
+	double peso;
+	double altura;
+	char sexo;
 } Aluno;
 
 typedef struct{
@@ -31,6 +34,7 @@ double total_plano(const Turma *t, const char *plano);
 void consultar_plano(const Turma *t, const char *plano);
 void resumo_financeiro(const Turma *t);
 void ordenar(Turma *t, int escolha);
+void recomendar_treino(const Turma *t, int matricula);
 
 #endif
 
