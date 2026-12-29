@@ -93,7 +93,7 @@ int main(void) {
 				printf(VERMELHO "Aluno nao encontrado.\n" NORMAL);
 			
 			}else{
-				printf("Aluno encontrado: %s\nPlano: %s\n", t.v[i].nome, t.v[i].plano);
+				printf(VERDE "Aluno encontrado!\n" NORMAL "Nome: %s\nPlano: %s\nValor: %.2f\n", t.v[i].nome, t.v[i].plano, t.v[i].valor);
 			if(confirmar("Tem certeza que deseja excluir esse aluno? (S/N): " )){
 			if (excluir(&t, matricula)) {
 				salvar_dados(&t);
@@ -111,8 +111,8 @@ int main(void) {
 		case 4:
 			printf(CIANO "\n--- LISTA DE ALUNOS ---\n" NORMAL);
 
-			printf("1 - Matricula\n2 - Nome\n3 - Maior valor\n");
-			criterio = ler_inteiro("Ordenar por: ", 1, 3);
+			printf("1 - Matricula\n2 - Nome\n3 - Idade\n4 - Valor\n");
+			criterio = ler_inteiro("Ordenar por: ", 1, 4);
 
 			ordenar(&t, criterio);
 			listar(&t);

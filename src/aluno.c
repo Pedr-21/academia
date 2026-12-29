@@ -387,8 +387,10 @@ void ordenar(Turma *t, int ordem) {
 				trocar = t -> v[i].matricula > t -> v[j].matricula;
 			} else if (ordem == 2) {
 				trocar = strcmp(t -> v[i].nome, t -> v[j].nome) > 0;
-			} else { 
-				trocar = t -> v[i].valor < t->v[j].valor;
+			} else if(ordem == 3){
+				trocar = t -> v[i].idade > t->v[j].idade;
+			} else if (ordem == 4) {
+				trocar = t->v[i].valor < t->v[j].valor;
 			}
 
 			if (trocar) {
