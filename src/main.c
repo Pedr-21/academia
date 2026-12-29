@@ -35,6 +35,7 @@ int main(void) {
 	int opcao;
 	int matricula, i;
 	char plano[TAM_PLANO];
+	int criterio;
 	
         printf(CIANO "\n================================\n");
 	printf("      SISTEMA DA ACADEMIA\n");
@@ -109,6 +110,10 @@ int main(void) {
 		case 4:
 			printf(CIANO "\n--- LISTA DE ALUNOS ---\n" NORMAL);
 
+			printf("1 - Matricula\n2 - Nome\n3 - Maior valor\n");
+			criterio = ler_inteiro("Ordenar por: ", 1, 3);
+
+			ordenar(&t, criterio);
 			listar(&t);
 
 			break;
