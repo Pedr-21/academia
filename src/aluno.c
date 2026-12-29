@@ -173,3 +173,24 @@ void resumo_financeiro(const Turma *t) {
 	printf("\nTotal geral: R$ %.2f\n", geral);
 }
 
+void ordenar(Turma *t, int ordem) {
+	for (int i = 0; i < t->n - 1; i++) {
+		for (int j = i + 1; j < t->n; j++) {
+			int trocar;
+
+			if(ordem == 1) {
+				trocar = t -> v[i].matricula > t -> v[j].matricula;
+			} else if (ordem == 2) {
+				trocar = strcmp(t -> v[i].nome, t -> v[j].nome) > 0;
+			} else { 
+				trocar = t -> v[i].valor < t->v[j].valor;
+			}
+
+			if (trocar) {
+				Aluno aux = t->v[i];
+				t -> v[i] = t->v[j];
+				t-> v[j] = aux;
+			}
+		}
+	}
+}
