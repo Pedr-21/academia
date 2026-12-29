@@ -4,6 +4,13 @@
 #include "aluno.h"
 #include"validacao.h"
 
+#define CIANO    "\033[36m"
+#define VERDE    "\033[32m"
+#define VERMELHO "\033[31m"
+#define NORMAL   "\033[0m"
+#define AMARELO  "\033[33m"
+
+
 int inicializar(Turma *t){
 	t -> v = malloc(CAP_INICIAL * sizeof(Aluno));
 	if(t -> v == NULL){
@@ -67,7 +74,10 @@ int cadastrar(Turma *t){
 	printf("Sugestao de matricula: %d\n", sugestao);
 	
 	do {
-		a.matricula = ler_inteiro("matrícula: ", 1, 999999);
+		a.matricula = ler_inteiro("Matrícula (0 para cancelar): ", 0, 999999);
+		if(a.matricula ==0){
+			return 0;
+		}
 
         	if (buscar(t, a.matricula)!= -1) {
 		printf("Matrícula já cadastrada! Sugestao de matricula: %d\n", sugestao);
@@ -75,16 +85,28 @@ int cadastrar(Turma *t){
 		
 	} while(buscar(t, a.matricula) != -1);
 
-	ler_texto("Nome: ", a.nome, TAM_NOME);
+	ler_texto("Nome (0 para cancelar): ", a.nome, TAM_NOME);
+	if(strcmp(a.nome, "0") == 0){
+		return 0;
+	}
 
-	a.idade = ler_inteiro("Idade: ", 1, 150);
+	a.idade = ler_inteiro("Idade (So serao aceitos alunos entre 12 e 100 anos!): ", 12, 100);
+	if(a.idade == 0){
+		return 0;	
+	}
 	do{
-		ler_texto("Plano (mensal, trimestral ou anual): ", a.plano, TAM_PLANO);
+		ler_texto("Plano (mensal, trimestral ou anual | 0 para cancelar): ", a.plano, TAM_PLANO);
+		if (strcmp(a.plano, "0") == 0){
+			return 0;
+		}
 		if(!eh_plano_valido(a.plano)){
 			printf("Plano inválido\n");
 		}
 	}while(!eh_plano_valido(a.plano));
-	a.valor = ler_real("Valor: ", 0);
+	a.valor = ler_real("Valor (-1 para cancelar): ", -1);
+	if(a.valor <0){
+		return 0;
+	}
 	t -> v[t -> n] = a;
 	t -> n++;
 	return 1;
@@ -97,22 +119,139 @@ void listar(const Turma *t){
 				t -> v[i].matricula, t -> v[i].nome, t -> v[i].idade, t -> v[i].plano, t ->v[i].valor);
 	}
 }
-int alterar (Turma *t, int matricula){
+int alterar(Turma *t, int matricula){
 	int i = buscar(t, matricula);
 	if(i == -1){
+		return 0;
+	}
+
+	Aluno temp = t->v[i];
+	int opcao;
+	int alterou = 0;
+
+	do {
+		printf("\n--- DADOS ATUAIS ---\n");
+		printf("Matricula: %d\n", temp.matricula);
+		printf("1 - Nome:  %s\n", temp.nome);
+		printf("2 - Idade: %d\n", temp.idade);
+		printf("3 - Plano: %s\n", temp.plano);
+		printf("4 - Valor: %.2f\n", temp.valor);
+		printf("5 - Alterar todos os campos\n");
+		printf("0 - Finalizar / Voltar\n");
+
+		opcao = ler_inteiro("O que deseja alterar? ", 0, 5);
+
+		switch (opcao) {
+		case 1:
+			ler_texto("Novo nome (0 para cancelar): ", temp.nome, TAM_NOME);
+			if (strcmp(temp.nome, "0") == 0) {
+				strcpy(temp.nome, t->v[i].nome);
+				printf("Alteracao de nome cancelada.\n");
+			} else {
+				alterou = 1;
+			}
+			break;
+
+		case 2: {
+			int nova_idade = ler_inteiro("Nova idade (0 para cancelar): ", 0, 150);
+			if (nova_idade == 0) {
+				printf("Alteracao de idade cancelada.\n");
+			} else {
+				temp.idade = nova_idade;
+				alterou = 1;
+			}
+			break;
+		}
+
+		case 3: {
+			char novo_plano[TAM_PLANO];
+			do {
+				ler_texto("Novo plano (mensal, trimestral ou anual | 0 para cancelar): ", novo_plano, TAM_PLANO);
+				if (strcmp(novo_plano, "0") == 0) {
+					printf("Alteracao de plano cancelada.\n");
+					break;
+				}
+				if (!eh_plano_valido(novo_plano)) {
+					printf("Plano invalido\n");
+				}
+			} while (!eh_plano_valido(novo_plano));
+
+			if (strcmp(novo_plano, "0") != 0) {
+				strcpy(temp.plano, novo_plano);
+				alterou = 1;
+			}
+			break;
+		}
+
+		case 4: {
+			double novo_valor = ler_real("Novo valor (-1 para cancelar): ", -1);
+			if (novo_valor < 0) {
+				printf("Alteracao de valor cancelada.\n");
+			} else {
+				temp.valor = novo_valor;
+				alterou = 1;
+			}
+			break;
+		}
+
+		case 5: {
+			Aluno backup = temp;
+
+			ler_texto("Novo nome (0 para cancelar): ", temp.nome, TAM_NOME);
+			if (strcmp(temp.nome, "0") == 0) {
+				temp = backup;
+				printf("Alteracao cancelada.\n");
+				break;
+			}
+
+			temp.idade = ler_inteiro("Nova idade: ", 0, 150);
+			if (temp.idade == 0) {
+				temp = backup;
+				printf("Alteracao cancelada.\n");
+				break;
+			}
+
+			do {
+				ler_texto("Novo plano (mensal, trimestral ou anual): ", temp.plano, TAM_PLANO);
+				if (strcmp(temp.plano, "0") == 0) {
+					break;
+				}
+				if (!eh_plano_valido(temp.plano)) {
+					printf("Plano invalido\n");
+				}
+			} while (!eh_plano_valido(temp.plano));
+
+			if (strcmp(temp.plano, "0") == 0) {
+				temp = backup;
+				printf("Alteracao cancelada.\n");
+				break;
+			}
+
+			temp.valor = ler_real("Novo valor: ", -1);
+			if (temp.valor < 0) {
+				temp = backup;
+				printf("Alteracao cancelada.\n");
+				break;
+			}
+
+			alterou = 1;
+			break;
+		}
+
+		case 0:
+			break;
+		}
+
+	} while (opcao != 0);
+
+	if (alterou) {
+		t->v[i] = temp;
+		return 1;
+	}
+
 	return 0;
 	}
-	ler_texto("Novo nome: ", t -> v[i].nome, TAM_NOME);
-	t -> v[i].idade = ler_inteiro("Nova idade: ", 1 , 150);
-        do{
-		ler_texto("Novo plano: ", t -> v[i].plano, TAM_PLANO);
-		if(!eh_plano_valido(t -> v[i].plano)){
-		printf("Plano inválido\n");
-		}
-        }while(!eh_plano_valido(t -> v[i].plano));
-        t -> v[i].valor = ler_real("Novo valor: ", 0);
-	return 1;
-}
+	
 
 int excluir(Turma *t, int matricula){
 	int i = buscar(t, matricula);
@@ -155,22 +294,26 @@ void resumo_financeiro(const Turma *t) {
 	const char *planos[] = {"mensal", "trimestral", "anual"};
 	double geral = 0;
 
-	printf("\n===== RESUMO FINANCEIRO =====\n");
-	printf("Total de alunos: %d\n\n", t->n);
-	printf("%-12s %6s %12s\n", "Plano", "Alunos", "Valor");
+	printf(CIANO "\n===== RESUMO FINANCEIRO =====\n\n" NORMAL);
+
+	printf("Total de alunos: " VERDE "%d\n\n" NORMAL, t->n);
+	printf(AMARELO "%-12s %6s %12s\n" NORMAL, "Plano", "Alunos", "Valor");
 
 	for (int p = 0; p < 3; p++) {
 		int qtd = 0;
 		for (int i = 0; i < t->n; i++) {
 			if (strcmp(t->v[i].plano, planos[p]) == 0) {
-					qtd++;
+				qtd++;
 			}
 		}
-		double total = total_plano(t, planos[p]); 
+
+		double total = total_plano(t, planos[p]);
 		geral += total;
-		printf("%-12s %6d %12.2f\n", planos[p], qtd, total);
-	}
-	printf("\nTotal geral: R$ %.2f\n", geral);
+
+		printf("%-12s %6d " VERDE "%12.2f\n" NORMAL, planos[p], qtd, total);
+		}
+
+	printf("\n" VERDE "Total geral: R$ %.2f\n" NORMAL, geral);
 }
 
 void ordenar(Turma *t, int ordem) {
