@@ -67,17 +67,36 @@ static int proxima_matricula(const Turma *t) {
 static int ler_fisico(Aluno *a) {
     char s[4];
 
-    a->peso = ler_real("Peso em kg (0 para cancelar): ", 0);
-    if (a->peso == 0) return 0;
+    do {
+	    a->peso = ler_real("Peso em kg (0 para cancelar): ", 0);
+	    if (a->peso == 0) return 0;
+	    if (a->peso < 30.00) {
+		    printf(VERMELHO "Peso abaixo do permitido!\n" NORMAL);
+	    } else if (a->peso > 400.0) {
+		    printf(VERMELHO "Peso acima do permitido!\n" NORMAL);
+	    }
+    } while (a->peso < 30.00 || a->peso > 400.0);
 
     do {
-        a->altura = ler_real("Altura em metros, ex 1.75 (0 para cancelar): ", 0);
+        a->altura = ler_real("Altura em metros, exemplo 1.80 (0 para cancelar): ", 0);
         if (a->altura == 0) return 0;
-    } while (a->altura < 0.5 || a->altura > 2.5);
+	if (a->altura < 1.10) {
+		    printf(VERMELHO "Altura abaixo do permitido!\n" NORMAL);
+	} else if (a->altura > 3.50) {
+		    printf(VERMELHO "Altura acima do permitido!\n" NORMAL);
+	}
+    } while (a->altura < 1.10 || a->altura > 3.50);
 
     do {
         ler_texto("Sexo (M/F, 0 para cancelar): ", s, 4);
         if (strcmp(s, "0") == 0) return 0;
+
+	if (s[0] == 'm') s[0] = 'M';
+	if (s[0] == 'f') s[0] = 'F';
+
+	if (strcmp(s, "M") != 0 && strcmp(s, "F") != 0) {
+		printf(VERMELHO "Sexo invalido! Digite apenas M ou F.\n" NORMAL);
+	}
     } while (strcmp(s, "M") != 0 && strcmp(s, "F") != 0);
 
     a->sexo = s[0];
@@ -135,7 +154,7 @@ int cadastrar(Turma *t){
 	} while (!valido);
 
 	do {
-		a.idade = ler_inteiro("Idade (So serao aceitos alunos entre 12 e 100 anos!): ", 0, 999999);
+		a.idade = ler_inteiro("Idade (So serao aceitos alunos entre 12 e 100 anos!): ", -9999, 9999);
 		if(a.idade < 12 ){
 			printf(VERMELHO "Essa idade esta abaixo do permitido!\n" NORMAL);
 		} else if(a.idade > 100) {
@@ -151,14 +170,22 @@ int cadastrar(Turma *t){
 			return 0;
 		}
 		if(!eh_plano_valido(a.plano)){
-			printf("Plano inválido\n");
+			printf(VERMELHO "Plano invalido!\n" NORMAL);
 		}
+
 	}while(!eh_plano_valido(a.plano));
-	a.valor = ler_real("Valor (-1 para cancelar): ", -1);
-	if(a.valor <0){
-		return 0;
+	
+	if (strcmp(a.plano, "mensal") == 0 || strcmp(a.plano, "MENSAL") == 0 || strcmp(a.plano, "Mensal") == 0) {
+		a.valor = 110.00;
+	} else if (strcmp(a.plano, "trimestral") == 0 || strcmp(a.plano, "TRIMESTRAL") == 0 || strcmp(a.plano, "Trimestral") == 0) {
+		a.valor = 290.00;
+	} else if (strcmp(a.plano, "anual") == 0 || strcmp(a.plano, "ANUAL") == 0 || strcmp(a.plano, "Anual") == 0) {
+		a.valor = 950.00;
 	}
-	if (!ler_fisico(&a)) return 0;
+
+	printf(VERDE "Valor do plano (%s): R$ %.2f\n" NORMAL, a.plano, a.valor);
+	if(!ler_fisico(&a)) return 0;
+
 	t -> v[t -> n] = a;
 	t -> n++;
 	return 1;

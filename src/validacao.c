@@ -48,7 +48,8 @@ double ler_real(const char *msg, double min) {
 }
 
 int eh_plano_valido(const char *plano) {
-	return strcmp(plano, "mensal") == 0 ||
-	       strcmp(plano, "trimestral") == 0 ||
-	       strcmp(plano, "anual") == 0;
+	return strcmp(plano, "mensal") == 0 || strcmp(plano, "MENSAL") == 0 || strcmp(plano, "Mensal") == 0 ||
+           strcmp(plano, "trimestral") == 0 || strcmp(plano, "TRIMESTRAL") == 0 || strcmp(plano, "Trimestral") == 0 ||
+           strcmp(plano, "anual") == 0 || strcmp(plano, "ANUAL") == 0 || strcmp(plano, "Anual") == 0;
+
 }
