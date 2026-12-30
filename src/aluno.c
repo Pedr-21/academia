@@ -359,10 +359,27 @@ int excluir(Turma *t, int matricula){
 	return 1;
 }
 
+static int planos_iguais(const char *a, const char *b) {
+    for (int i = 0; ; i++) {
+        char c1 = a[i];
+        char c2 = b[i];
+
+        if (c1 >= 'A' && c1 <= 'Z') c1 += 32;
+        if (c2 >= 'A' && c2 <= 'Z') c2 += 32;
+
+        if (c1 != c2) {
+            return 0;
+        }
+        if (c1 == '\0') {
+            return 1;
+        }
+    }
+}
+
 double total_plano(const Turma *t, const char *plano){
 	double total = 0;
 	for(int i = 0; i < t-> n; i++){
-		if(strcmp(t -> v[i].plano, plano) == 0){
+		if(planos_iguais(t -> v[i].plano, plano)){
 			total += t -> v[i].valor;
 		}
 	}
@@ -371,10 +388,13 @@ double total_plano(const Turma *t, const char *plano){
 
 void consultar_plano(const Turma *t, const char *plano){
 	int achou = 0;
+
+	printf(CIANO "\n--- ALUNOS NO PLANO %s ---\n" NORMAL, plano);
 	for(int i = 0; i < t -> n; i++){
-		if(strcmp(t -> v[i].plano, plano) == 0){
+		if(planos_iguais(t -> v[i].plano, plano)){
 			printf("%-6d %-30s %-5d %-12s %10.2f\n",
-					t ->v[i].matricula, t -> v[i].nome, t ->v[i].idade, t ->v[i].plano, t ->v[i].valor);
+					t ->v[i].matricula, t -> v[i].nome, t ->v[i].idade,
+				       	t ->v[i].plano, t ->v[i].valor);
 			achou = 1;
 		}
 	}
