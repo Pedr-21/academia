@@ -207,16 +207,16 @@ int alterar(Turma *t, int matricula){
 	Aluno temp = t->v[i];
 	int opcao;
 	int alterou = 0;
-
-	do {
-		printf("\n--- DADOS ATUAIS ---\n");
+	 
+    do {
+		printf(VERDE "\n--- DADOS ATUAIS ---\n" NORMAL);
 		printf("Matricula: %d\n", temp.matricula);
 		printf("1 - Nome:  %s\n", temp.nome);
 		printf("2 - Idade: %d\n", temp.idade);
 		printf("3 - Plano: %s\n", temp.plano);
 		printf("4 - Valor: %.2f\n", temp.valor);
-		printf("5 - Alterar todos os campos\n");
-		printf("6 - Peso, altura e sexo\n");
+		printf("5 - Peso, altura e sexo\n");
+		printf("6 - Alterar todos os campos\n");
 		printf("0 - Finalizar / Voltar\n");
 
 		opcao = ler_inteiro("O que deseja alterar? ", 0, 6);
@@ -226,7 +226,7 @@ int alterar(Turma *t, int matricula){
 			ler_texto("Novo nome (0 para cancelar): ", temp.nome, TAM_NOME);
 			if (strcmp(temp.nome, "0") == 0) {
 				strcpy(temp.nome, t->v[i].nome);
-				printf("Alteracao de nome cancelada.\n");
+				printf(VERMELHO "Alteracao de nome cancelada.\n" NORMAL);
 			} else {
 				alterou = 1;
 			}
@@ -235,7 +235,7 @@ int alterar(Turma *t, int matricula){
 		case 2: {
 			int nova_idade = ler_inteiro("Nova idade (0 para cancelar): ", 0, 150);
 			if (nova_idade == 0) {
-				printf("Alteracao de idade cancelada.\n");
+				printf(VERMELHO "Alteracao de idade cancelada.\n" NORMAL);
 			} else {
 				temp.idade = nova_idade;
 				alterou = 1;
@@ -248,11 +248,11 @@ int alterar(Turma *t, int matricula){
 			do {
 				ler_texto("Novo plano (mensal, trimestral ou anual | 0 para cancelar): ", novo_plano, TAM_PLANO);
 				if (strcmp(novo_plano, "0") == 0) {
-					printf("Alteracao de plano cancelada.\n");
+					printf(VERMELHO "Alteracao de plano cancelada.\n" NORMAL);
 					break;
 				}
 				if (!eh_plano_valido(novo_plano)) {
-					printf("Plano invalido\n");
+					printf(VERDE "Plano invalido\n" NORMAL);
 				}
 			} while (!eh_plano_valido(novo_plano));
 
@@ -266,7 +266,7 @@ int alterar(Turma *t, int matricula){
 		case 4: {
 			double novo_valor = ler_real("Novo valor (-1 para cancelar): ", -1);
 			if (novo_valor < 0) {
-				printf("Alteracao de valor cancelada.\n");
+				printf(VERMELHO "Alteracao de valor cancelada.\n" NORMAL);
 			} else {
 				temp.valor = novo_valor;
 				alterou = 1;
@@ -275,19 +275,31 @@ int alterar(Turma *t, int matricula){
 		}
 
 		case 5: {
+    			Aluno copia = temp;
+    			if (ler_fisico(&copia)) {
+        		temp = copia;
+			alterou = 1;
+			} else {
+				printf(VERMELHO "Alteracao de dados fisicos cancelada.\n" NORMAL);
+			}
+
+			break;
+
+
+		case 6: {
 			Aluno backup = temp;
 
 			ler_texto("Novo nome (0 para cancelar): ", temp.nome, TAM_NOME);
 			if (strcmp(temp.nome, "0") == 0) {
 				temp = backup;
-				printf("Alteracao cancelada.\n");
+				printf(VERMELHO "Alteracao cancelada.\n" NORMAL);
 				break;
 			}
 
 			temp.idade = ler_inteiro("Nova idade: ", 0, 150);
 			if (temp.idade == 0) {
 				temp = backup;
-				printf("Alteracao cancelada.\n");
+				printf(VERMELHO "Alteracao cancelada.\n" NORMAL);
 				break;
 			}
 
@@ -297,20 +309,20 @@ int alterar(Turma *t, int matricula){
 					break;
 				}
 				if (!eh_plano_valido(temp.plano)) {
-					printf("Plano invalido\n");
+					printf(VERDE "Plano invalido\n" VERMELHO);
 				}
 			} while (!eh_plano_valido(temp.plano));
 
 			if (strcmp(temp.plano, "0") == 0) {
 				temp = backup;
-				printf("Alteracao cancelada.\n");
+				printf(VERMELHO "Alteracao cancelada.\n" NORMAL);
 				break;
 			}
 
 			temp.valor = ler_real("Novo valor: ", -1);
 			if (temp.valor < 0) {
 				temp = backup;
-				printf("Alteracao cancelada.\n");
+				printf(VERMELHO "Alteracao cancelada.\n" VERDE);
 				break;
 			}
 
@@ -318,13 +330,6 @@ int alterar(Turma *t, int matricula){
 			break;
 		}
 
-		case 6: {
-    			Aluno copia = temp;
-    			if (ler_fisico(&copia)) {
-        		temp = copia;
-        		alterou = 1;
-   			 }
-    		break;
 }
 
 		case 0:
@@ -374,7 +379,7 @@ void consultar_plano(const Turma *t, const char *plano){
 		}
 	}
 	if(!achou){
-		printf("Nenhum aluno neste plano\n");
+		printf(VERMELHO "Nenhum aluno neste plano\n" NORMAL);
 	}
 	printf("Total: %.2f\n", total_plano(t, plano));
 }
@@ -432,7 +437,7 @@ void ordenar(Turma *t, int ordem) {
 void recomendar_treino(const Turma *t, int matricula) {
     int i = buscar(t, matricula);
     if (i == -1) {
-        printf("Aluno nao encontrado.\n");
+        printf(VERDE "Aluno nao encontrado.\n" NORMAL);
         return;
     }
     Aluno a = t->v[i];

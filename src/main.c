@@ -75,11 +75,15 @@ int main(void) {
 			printf(CIANO "\n--- ALTERAR ALUNO ---\n" NORMAL);
 
 			matricula = ler_inteiro("Matricula: ", 1, 999999);
+			
+			if(matricula == 0) {
+				printf(AMARELO "Nenhuma alteracao realizada.\n" NORMAL);
+			}
 
 			if (alterar(&t, matricula)) {
 				printf(VERDE "Dados alterados com sucesso!\n" NORMAL);
 			} else {
-				printf(VERMELHO "Aluno nao encontrado.\n" NORMAL);
+				printf(VERMELHO "Alteracao cancelada.\n" NORMAL);
 			}
 			
 			break;
