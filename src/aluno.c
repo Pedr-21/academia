@@ -408,7 +408,7 @@ void resumo_financeiro(const Turma *t) {
 	const char *planos[] = {"mensal", "trimestral", "anual"};
 	double geral = 0;
 
-	printf(CIANO "\n===== RESUMO FINANCEIRO =====\n\n" NORMAL);
+	printf(CIANO "\n======= RESUMO FINANCEIRO =======\n" NORMAL);
 
 	printf("Total de alunos: " VERDE "%d\n\n" NORMAL, t->n);
 	printf(AMARELO "%-12s %6s %12s\n" NORMAL, "Plano", "Alunos", "Valor");
@@ -424,10 +424,10 @@ void resumo_financeiro(const Turma *t) {
 		double total = total_plano(t, planos[p]);
 		geral += total;
 
-		printf("%-12s %6d " VERDE "%12.2f\n" NORMAL, planos[p], qtd, total);
+		printf("%-12s %6d %12.2f\n", planos[p], qtd, total);
 		}
 
-	printf("\n" VERDE "Total geral: R$ %.2f\n" NORMAL, geral);
+	printf("\nTotal geral: R$ " VERDE "%.2f\n" NORMAL, geral);
 }
 
 void ordenar(Turma *t, int ordem) {

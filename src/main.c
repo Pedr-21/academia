@@ -60,7 +60,7 @@ int main(void) {
 		
 		switch (opcao) {
 		case 1:
-			printf(CIANO "\n--- CADASTRAR ALUNO ---\n" NORMAL);
+			printf(CIANO "\n======= CADASTRAR ALUNO =======\n" NORMAL);
 			
 			if (cadastrar(&t)) {
 				printf(VERDE "Aluno cadastrado com sucesso!\n" NORMAL);
@@ -71,7 +71,7 @@ int main(void) {
 			break;
 
 		case 2:
-			printf(CIANO "\n--- ALTERAR ALUNO ---\n" NORMAL);
+			printf(CIANO "\n======= ALTERAR ALUNO =======\n" NORMAL);
 
 			matricula = ler_inteiro("Matricula: ", 1, 999999);
 			
@@ -88,7 +88,7 @@ int main(void) {
 			break;
 
 		case 3:
-			printf(CIANO "\n--- EXCLUIR ALUNO ---\n" NORMAL);
+			printf(CIANO "\n======= EXCLUIR ALUNO =======\n" NORMAL);
 			matricula = ler_inteiro("Matricula: ", 1, 999999);
 			i=buscar(&t, matricula);
 			
@@ -119,7 +119,7 @@ int main(void) {
 			break;
 
 		case 4:
-			printf(CIANO "\n--- LISTA DE ALUNOS ---\n" NORMAL);
+			printf(CIANO "\n======= LISTA DE ALUNOS =======\n" NORMAL);
 
 			printf("1 - Matricula\n2 - Nome\n3 - Idade\n4 - Valor\n");
 			criterio = ler_inteiro("Ordenar por: ", 1, 4);
@@ -132,7 +132,7 @@ int main(void) {
 		case 5: {
 				int repetir;
             			do {
-					printf(CIANO "\n--- BUSCAR ALUNO ---\n" NORMAL);
+					printf(CIANO "\n======= BUSCAR ALUNO =======\n" NORMAL);
                 			matricula = ler_inteiro("Matricula (0 para voltar ao menu): ", 0, 999999);
                 			if (matricula == 0) {
                     				break;
@@ -142,7 +142,7 @@ int main(void) {
                 		if (i == -1) {
                     			printf(VERMELHO "Aluno nao encontrado.\n" NORMAL);
                 		} else {
-					printf(VERDE "\n--- ALUNO ENCONTRADO ---\n" NORMAL);
+					printf(VERDE "\n======= ALUNO ENCONTRADO =======\n" NORMAL);
                     			printf("Matricula: %d\n", t.v[i].matricula);
                     			printf("Nome:      %s\n", t.v[i].nome);
                    			printf("Idade:     %d anos\n", t.v[i].idade);
@@ -163,7 +163,7 @@ int main(void) {
 				int opcao_plano;
 				
             			do {
-                			printf(CIANO "\n--- CONSULTAR PLANO ---\n" NORMAL);
+                			printf(CIANO "\n======= CONSULTAR PLANO =======\n" NORMAL);
                 			printf("1 - Mensal\n");
                 			printf("2 - Trimestral\n");
                 			printf("3 - Anual\n");
@@ -188,7 +188,7 @@ int main(void) {
 			break;
 
 		case 8:
-			printf(CIANO "\n--- RECOMENDAR TREINO ---\n" NORMAL);
+			printf(CIANO "\n======= RECOMENDAR TREINO =======\n" NORMAL);
 
 			matricula = ler_inteiro("Matricula (0 para cancelar): ", 0, 999999);
 			if (matricula == 0) {
